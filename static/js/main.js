@@ -5,7 +5,7 @@
      Configuracion
      ====================================================================== */
   const CONFIG = {
-    track: '/static/music/cancion.mp3',
+    track: 'static/music/cancion.mp3',
     phrase: 'Te amamos, Mamá',
     wishes: [
       'Deseo guardado. Que se cumpla, Mamá.',
@@ -1467,7 +1467,7 @@
         return;
       }
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) {
+      if (!AC || window.location.protocol === 'file:') {
         this.graphFailed = true;
         return;
       }
